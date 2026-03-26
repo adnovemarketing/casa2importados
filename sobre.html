@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Atelier | Casa 2 Importados · Nossa História</title>
+  <meta name="description" content="A história da Casa 2 Importados — curadoria boutique no coração do Cambuí, Campinas. Nossa filosofia, nossos valores e nossa paixão por moda de alto padrão."/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    /* ─── HERO ─── */
+    .about-hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+    .about-hero-content {
+      padding: calc(var(--sp-20) + 3rem) max(3rem, 6vw) var(--sp-20);
+      display: flex; flex-direction: column; gap: var(--sp-6); justify-content: center;
+    }
+    .about-hero-image { background: var(--surface-high); overflow: hidden; }
+    .about-hero-image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── PHILOSOPHY ─── */
+    .philosophy {
+      padding: var(--sp-20) max(3rem, 6vw);
+      background: var(--surface-low);
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-16); align-items: center;
+    }
+    .philosophy-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--on-surface);
+      border-left: 2px solid var(--primary-container);
+      padding-left: var(--sp-6);
+    }
+
+    /* ─── VALUES ─── */
+    .values {
+      padding: var(--sp-20) max(3rem, 6vw);
+      background: var(--surface);
+    }
+    .values-header { text-align: center; margin-bottom: var(--sp-12); }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-8);
+    }
+    .value-card {
+      display: flex; flex-direction: column; gap: var(--sp-4);
+      padding: var(--sp-8); background: var(--surface-low);
+    }
+    .value-icon {
+      width: 3rem; height: 3rem; background: var(--surface-container);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .value-icon .material-icons { color: var(--primary); font-size: 1.4rem; }
+    .value-title { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 400; }
+
+    /* ─── TEAM SECTION ─── */
+    .team-section {
+      padding: var(--sp-20) max(3rem, 6vw);
+      background: var(--surface-low);
+    }
+    .team-inner {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--sp-16); align-items: center;
+    }
+    .team-img-wrap { aspect-ratio: 4/5; background: var(--surface-container); overflow: hidden; }
+    .team-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .team-text { display: flex; flex-direction: column; gap: var(--sp-5); }
+    .team-signature {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--primary-container);
+      margin-top: var(--sp-4);
+    }
+
+    /* ─── NUMBERS ─── */
+    .numbers-section {
+      padding: var(--sp-16) max(3rem, 6vw);
+      background: var(--on-surface);
+      color: var(--surface-low);
+    }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-6); text-align: center; }
+    .number-item { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .number-value { font-family: var(--font-serif); font-size: 3rem; font-weight: 300; color: var(--primary-fixed); line-height: 1; }
+    .number-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(251,249,244,0.55); }
+
+    /* ─── CTA ─── */
+    .about-cta {
+      padding: var(--sp-20) max(3rem, 6vw);
+      background: var(--surface-container);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: var(--sp-6);
+    }
+
+    @media (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .about-hero-image { height: 55vw; order: -1; }
+      .philosophy { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-inner { grid-template-columns: 1fr; }
+      .team-img-wrap { order: -1; aspect-ratio: 16/9; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .about-hero-content { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" role="navigation">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="sobre.html" class="active">The Atelier</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag"><span class="material-icons">shopping_bag</span><span class="label-caps">Sacola</span><span class="bag-count" id="bagCount">0</span></button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <p class="label-caps section-label">Nossa História</p>
+      <h1 class="display-lg">O Refúgio da Alta Moda no Coração do Cambuí.</h1>
+      <p class="body-md">A Casa 2 Importados nasceu do desejo de trazer o que há de mais refinado no cenário global diretamente para Campinas — sem abrir mão da intimidade e da atenção que só um atelier boutique consegue oferecer.</p>
+      <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+        <a href="catalogo.html" class="btn-primary">Explorar Catálogo</a>
+        <a href="contato.html" class="btn-ghost">Visitar a Loja</a>
+      </div>
+    </div>
+    <div class="about-hero-image">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1000&q=85&auto=format&fit=crop" alt="Interior da boutique Casa 2 Importados no Cambuí" loading="eager"/>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy">
+    <blockquote class="philosophy-quote">
+      "Cada peça que entra na Casa 2 foi escolhida com a mesma atenção que dedicamos a quem a vai vestir. O luxo verdadeiro começa na curadoria."
+    </blockquote>
+    <div style="display:flex;flex-direction:column;gap:var(--sp-5)">
+      <p class="label-caps section-label">Nossa Filosofia</p>
+      <h2 class="headline-lg">Curadoria como ato de amor.</h2>
+      <p class="body-md">Diferente de um multimarcas convencional, na Casa 2 cada peça passa por uma criteriosa seleção pessoal. Viajamos, pesquisamos e construímos relacionamentos com ateliers independentes e marcas de nicho que compartilham da mesma obsessão por qualidade.</p>
+      <p class="body-md">O resultado é um acervo que não compete por volume — compete por significado.</p>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="values-header">
+      <p class="label-caps section-label">O que nos guia</p>
+      <h2 class="headline-lg">Nossos Pilares</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon"><span class="material-icons">diamond</span></div>
+        <p class="value-title">Exclusividade Genuína</p>
+        <p class="body-md">Trabalhamos com quantidades limitadas e peças únicas. Nunca replicamos o que já existe em todo shopping center.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span class="material-icons">self_improvement</span></div>
+        <p class="value-title">Atendimento Consultivo</p>
+        <p class="body-md">Não vendemos roupa. Construímos um guarda-roupa junto com você. Cada visita é um diálogo sobre estilo e identidade.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><span class="material-icons">eco</span></div>
+        <p class="value-title">Responsabilidade na Escolha</p>
+        <p class="body-md">Priorizamos marcas que tratam bem seus artesãos e produzem com materiais de origem rastreável. Luxo ético é o único que faz sentido hoje.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="team-inner">
+      <div class="team-img-wrap">
+        <img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=800&q=85&auto=format&fit=crop" alt="Fundadora da Casa 2 Importados" loading="lazy"/>
+      </div>
+      <div class="team-text">
+        <p class="label-caps section-label">A Curadora</p>
+        <h2 class="headline-md">Uma visão construída peça por peça.</h2>
+        <p class="body-md">Com mais de 15 anos de experiência em moda internacional, a fundadora da Casa 2 percorreu feiras em Milão, Paris e Tóquio antes de decidir trazer esse olhar único para Campinas.</p>
+        <p class="body-md">O Cambuí era o único endereço possível — um bairro que combina a sofisticação de quem conhece o mundo com a intimidade de quem ama a cidade onde vive.</p>
+        <p class="team-signature">— A equipe Casa 2</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers-section">
+    <div class="numbers-grid">
+      <div class="number-item">
+        <span class="number-value">+8</span>
+        <span class="number-label">anos no Cambuí</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">12+</span>
+        <span class="number-label">países de origem</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">100%</span>
+        <span class="number-label">curadoria pessoal</span>
+      </div>
+      <div class="number-item">
+        <span class="number-value">∞</span>
+        <span class="number-label">clientes satisfeitas</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta">
+    <p class="label-caps section-label">Venha nos conhecer</p>
+    <h2 class="headline-lg">Sua próxima peça favorita está esperando.</h2>
+    <p class="body-md" style="max-width:45ch">Agende uma visita ou navegue pelo catálogo online. Em ambos os casos, você terá o melhor da moda importada com o cuidado de quem entende de luxo.</p>
+    <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap;justify-content:center">
+      <a href="catalogo.html" class="btn-primary">Ver Catálogo</a>
+      <a href="contato.html" class="btn-ghost">Visitar a Loja</a>
+    </div>
+  </section>
+
+  <!-- BAG DRAWER -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <div class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true">
+    <div class="bag-header"><h2>Shopping Bag</h2><button class="bag-close" id="closeBag"><span class="material-icons">close</span></button></div>
+    <div class="bag-items" id="bagItems"><div class="bag-empty" id="bagEmpty"><span class="material-icons">shopping_bag</span><p>Sua sacola está vazia.</p></div></div>
+    <div class="bag-footer" id="bagFooter" style="display:none">
+      <div class="bag-total"><span class="bag-total-label">Total</span><span class="bag-total-value" id="bagTotal">R$ 0,00</span></div>
+      <button class="btn-whatsapp" id="whatsappBtn"><span class="material-icons" style="font-size:1.1rem">chat_bubble</span>Finalizar via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="footer-logo">Casa <span>2</span> Importados</div><p>Curadoria exclusiva de moda feminina importada. Cambuí, Campinas.</p></div>
+      <div class="footer-col"><h4>The Atelier</h4><ul><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Nossa História</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li><li><a href="privacidade.html">Privacidade</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Casa 2 Importados · Cambuí, Campinas.</p><p>Todos os direitos reservados.</p></div>
+  </footer>
+
+  <a href="https://wa.me/5519999390717" class="float-concierge" target="_blank"><span class="material-icons">chat_bubble</span></a>
+  <script src="shared.js"></script>
+</body>
+</html>

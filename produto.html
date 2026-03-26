@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Produto | Casa 2 Importados</title>
+  <meta name="description" content="Detalhes da peça selecionada. Adicione à sacola e finalize via WhatsApp com atendimento personalizado."/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .product-page {
+      padding: calc(var(--sp-20) + 3rem) max(3rem, 6vw) var(--sp-20);
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-16); align-items: start;
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { display: flex; flex-direction: column; gap: var(--sp-3); position: sticky; top: calc(5rem + 1.5rem); }
+    .gallery-main {
+      aspect-ratio: 4/5; background: var(--surface-container); overflow: hidden; cursor: zoom-in;
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-main:hover img { transform: scale(1.04); }
+    .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-2); }
+    .gallery-thumb {
+      aspect-ratio: 1; background: var(--surface-container); overflow: hidden; cursor: pointer;
+      border: 2px solid transparent; transition: border-color 0.2s;
+    }
+    .gallery-thumb.active, .gallery-thumb:hover { border-color: var(--primary-container); }
+    .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─── DETAIL ─── */
+    .product-detail { display: flex; flex-direction: column; gap: var(--sp-6); }
+    .product-detail .label-caps { color: var(--primary-container); }
+    .product-detail h1 { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; line-height: 1.15; }
+    .price-block { display: flex; align-items: baseline; gap: var(--sp-4); border-top: 1px solid var(--surface-high); padding-top: var(--sp-5); }
+    .price-main { font-family: var(--font-serif); font-size: 1.8rem; color: var(--primary); }
+    .price-note { font-size: 0.78rem; color: var(--outline); }
+    .product-description { padding-top: var(--sp-2); }
+    .product-description p { margin-bottom: var(--sp-3); }
+
+    .add-section { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .btn-add-bag {
+      display: flex; align-items: center; justify-content: center; gap: var(--sp-3);
+      background: var(--primary); color: var(--on-primary);
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1.1rem; border: none; width: 100%;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-add-bag:hover { background: var(--primary-container); transform: translateY(-1px); }
+    .btn-add-bag .material-icons { font-size: 1.1rem; }
+
+    .product-details-list { display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--surface-high); }
+    .detail-row { display: flex; gap: var(--sp-4); align-items: center; }
+    .detail-row .material-icons { font-size: 1rem; color: var(--primary-container); flex-shrink: 0; }
+    .detail-row p { font-size: 0.82rem; color: var(--on-surface-variant); }
+
+    /* ─── RELATED ─── */
+    .related-section { padding: var(--sp-16) max(3rem, 6vw) var(--sp-20); background: var(--surface-low); }
+    .related-section h2 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; margin-bottom: var(--sp-10); }
+    .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-5); }
+
+    @media (max-width: 900px) {
+      .product-page { grid-template-columns: 1fr; gap: var(--sp-8); }
+      .gallery { position: static; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) { .product-page { padding: calc(var(--sp-20) + 2rem) 1.5rem var(--sp-16); } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" role="navigation">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="sobre.html">The Atelier</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag"><span class="material-icons">shopping_bag</span><span class="label-caps">Sacola</span><span class="bag-count" id="bagCount">0</span></button>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div style="padding: calc(var(--sp-20) + 1.5rem) max(3rem,6vw) 0; background: var(--surface-low);">
+    <div class="breadcrumb">
+      <a href="index.html">Início</a>
+      <span class="sep">·</span>
+      <a href="catalogo.html">Catálogo</a>
+      <span class="sep">·</span>
+      <span id="breadcrumbName">Produto</span>
+    </div>
+  </div>
+
+  <!-- PRODUCT -->
+  <main class="product-page" id="productPage">
+    <!-- injected by JS -->
+    <div style="grid-column:1/-1;text-align:center;padding:var(--sp-20) 0;color:var(--outline)">
+      <span class="material-icons" style="font-size:2.5rem">hourglass_empty</span>
+      <p style="margin-top:.5rem" class="body-md">Carregando...</p>
+    </div>
+  </main>
+
+  <!-- RELATED -->
+  <section class="related-section" id="relatedSection" style="display:none">
+    <p class="label-caps section-label" style="margin-bottom:var(--sp-3)">Você também vai amar</p>
+    <h2>Peças Relacionadas</h2>
+    <div class="related-grid" id="relatedGrid"></div>
+  </section>
+
+  <!-- BAG DRAWER -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <div class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true">
+    <div class="bag-header">
+      <h2>Shopping Bag</h2>
+      <button class="bag-close" id="closeBag"><span class="material-icons">close</span></button>
+    </div>
+    <div class="bag-items" id="bagItems">
+      <div class="bag-empty" id="bagEmpty"><span class="material-icons">shopping_bag</span><p>Sua sacola está vazia.</p></div>
+    </div>
+    <div class="bag-footer" id="bagFooter" style="display:none">
+      <div class="bag-total"><span class="bag-total-label">Total</span><span class="bag-total-value" id="bagTotal">R$ 0,00</span></div>
+      <button class="btn-whatsapp" id="whatsappBtn"><span class="material-icons" style="font-size:1.1rem">chat_bubble</span>Finalizar via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="footer-logo">Casa <span>2</span> Importados</div><p>Curadoria exclusiva de moda feminina importada. Cambuí, Campinas.</p></div>
+      <div class="footer-col"><h4>Explore</h4><ul><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Nossa História</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li><li><a href="privacidade.html">Privacidade</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Casa 2 Importados</p><p>Todos os direitos reservados.</p></div>
+  </footer>
+
+  <a href="https://wa.me/5519999390717" class="float-concierge" target="_blank"><span class="material-icons">chat_bubble</span></a>
+
+  <script src="shared.js"></script>
+  <script>
+    function getProductId() {
+      return new URLSearchParams(window.location.search).get('id');
+    }
+
+    function renderProduct(product) {
+      document.title = `${product.name} | Casa 2 Importados`;
+      document.getElementById('breadcrumbName').textContent = product.name;
+
+      const page = document.getElementById('productPage');
+      page.innerHTML = `
+        <div class="gallery">
+          <div class="gallery-main">
+            <img id="mainImg" src="${product.img}" alt="${product.alt}"/>
+          </div>
+          <div class="gallery-thumbs">
+            <div class="gallery-thumb active" data-src="${product.img}">
+              <img src="${product.img}" alt="${product.alt}" loading="lazy"/>
+            </div>
+            <div class="gallery-thumb" data-src="${product.img2}">
+              <img src="${product.img2}" alt="${product.alt} - detalhe" loading="lazy"/>
+            </div>
+          </div>
+        </div>
+        <div class="product-detail">
+          <div>
+            <p class="label-caps">${categoryLabel(product.category)}</p>
+            <h1>${product.name}</h1>
+          </div>
+          <div class="price-block">
+            <span class="price-main">${formatPrice(product.price)}</span>
+            <span class="price-note">+ frete via atendimento</span>
+          </div>
+          <div class="product-description body-md">
+            <p>${product.desc}</p>
+          </div>
+          <div class="add-section">
+            <button class="btn-add-bag" id="addToBagBtn">
+              <span class="material-icons">shopping_bag</span>
+              Adicionar à Sacola
+            </button>
+            <button class="btn-ghost" onclick="window.location.href='https://wa.me/5519999390717?text=' + encodeURIComponent('Olá, Casa 2! Tenho interesse na peça: ${product.name} (R$ ${product.price.toLocaleString('pt-BR',{minimumFractionDigits:2})}). Poderia me passar mais informações?')">
+              <span class="material-icons" style="font-size:1rem">chat_bubble</span>
+              Perguntar sobre esta peça
+            </button>
+          </div>
+          <div class="product-details-list">
+            <div class="detail-row"><span class="material-icons">local_shipping</span><p>Envio confirmado via WhatsApp após curadoria</p></div>
+            <div class="detail-row"><span class="material-icons">verified</span><p>Peça autenticada pela equipe Casa 2</p></div>
+            <div class="detail-row"><span class="material-icons">location_on</span><p>Disponível também na loja · Rua Santos Dumont, 506 · Cambuí</p></div>
+          </div>
+        </div>`;
+
+      // Gallery interaction
+      page.querySelectorAll('.gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          page.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          document.getElementById('mainImg').src = thumb.dataset.src;
+        });
+      });
+
+      // Add to bag
+      document.getElementById('addToBagBtn').addEventListener('click', () => addToBag(product.id));
+    }
+
+    function categoryLabel(cat) {
+      const labels = { 'new-in': 'New In', 'sazonal': 'Looks Sazonais', 'acessorios': 'Acessórios', 'presentes': 'Presentes' };
+      return labels[cat] || cat;
+    }
+
+    function renderRelated(product) {
+      const related = PRODUCTS.filter(p => p.id !== product.id && p.category === product.category).slice(0, 4);
+      if (!related.length) return;
+      const sec = document.getElementById('relatedSection');
+      sec.style.display = '';
+      const grid = document.getElementById('relatedGrid');
+      related.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img-wrap" onclick="window.location='produto.html?id=${p.id}'">
+            <img class="product-img" src="${p.img}" alt="${p.alt}" loading="lazy"/>
+            ${p.badge ? `<span class="product-badge label-caps">${p.badge}</span>` : ''}
+            <button class="product-add" data-id="${p.id}"><span class="material-icons">add</span></button>
+          </div>
+          <a href="produto.html?id=${p.id}"><p class="product-name">${p.name}</p></a>
+          <p class="product-price">${formatPrice(p.price)}</p>`;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll('.product-add').forEach(btn => {
+        btn.addEventListener('click', e => { e.stopPropagation(); addToBag(btn.dataset.id); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = getProductId();
+      const product = PRODUCTS.find(p => p.id === parseInt(id));
+      if (product) { renderProduct(product); renderRelated(product); }
+      else {
+        document.getElementById('productPage').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:var(--sp-20) 0"><p class="headline-md">Peça não encontrada.</p><br><a href="catalogo.html" class="btn-primary" style="display:inline-flex;margin-top:1rem">Ver Catálogo</a></div>`;
+      }
+    });
+  </script>
+</body>
+</html>

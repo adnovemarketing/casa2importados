@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa 2 Importados | Curadoria de Luxo no Cambuí</title>
+  <meta name="description" content="A curadoria de importados que o Cambuí já ama, agora ao alcance do seu toque. Moda feminina e acessórios de alto padrão em Campinas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="shared.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─── */
+    :root {
+      --surface:            #fbf9f4;
+      --surface-low:        #f5f3ee;
+      --surface-container:  #f0eee9;
+      --surface-high:       #eae8e3;
+      --surface-highest:    #e4e2dd;
+      --surface-lowest:     #ffffff;
+      --background:         #fbf9f4;
+
+      --primary:            #775a19;
+      --primary-container:  #c5a059;
+      --primary-fixed:      #ffdea5;
+
+      --on-primary:         #ffffff;
+      --on-surface:         #1b1c19;
+      --on-surface-variant: #4e4639;
+      --outline:            #7f7667;
+      --outline-variant:    #d1c5b4;
+
+      --font-serif:   'Noto Serif', Georgia, serif;
+      --font-sans:    'Manrope', system-ui, sans-serif;
+
+      --spacing-1:  0.35rem;
+      --spacing-2:  0.7rem;
+      --spacing-3:  1rem;
+      --spacing-4:  1.4rem;
+      --spacing-5:  1.75rem;
+      --spacing-6:  2rem;
+      --spacing-8:  2.75rem;
+      --spacing-10: 3.5rem;
+      --spacing-12: 4rem;
+      --spacing-16: 5.5rem;
+      --spacing-20: 7rem;
+      --spacing-24: 8.5rem;
+    }
+
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ─── TYPOGRAPHY ─── */
+    .display-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .headline-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .headline-md {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2vw, 1.9rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .label-caps {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .body-md {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(127,118,103,0.3);
+      cursor: pointer;
+      border-radius: 0;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: var(--surface-container);
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-10);
+      background: rgba(251,249,244,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 0.9rem 2.5rem;
+      width: min(1100px, 92vw);
+      border: 1px solid rgba(209,197,180,0.25);
+    }
+
+    .nav-logo {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .nav-logo span {
+      color: var(--primary-container);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-8);
+    }
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-bag {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: color 0.2s;
+      background: none;
+      border: none;
+    }
+    .nav-bag:hover { color: var(--primary); }
+    .nav-bag .material-icons { font-size: 1.1rem; }
+
+    .bag-count {
+      background: var(--primary);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 7rem;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      padding: var(--spacing-20) var(--spacing-16) var(--spacing-20) max(3rem, 6vw);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-6);
+    }
+
+    .hero-label {
+      color: var(--primary-container);
+    }
+
+    .hero-headline {
+      color: var(--on-surface);
+    }
+
+    .hero-sub {
+      max-width: 42ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: var(--spacing-3);
+      flex-wrap: wrap;
+      margin-top: var(--spacing-2);
+    }
+
+    .hero-image {
+      height: 100vh;
+      background: var(--surface-high);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(251,249,244,0.15) 0%, transparent 60%);
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: var(--spacing-20) max(3rem, 6vw); }
+
+    .section-label {
+      color: var(--primary-container);
+      margin-bottom: var(--spacing-3);
+    }
+
+    /* ─── BOUTIQUE CONCEPT ─── */
+    .boutique {
+      background: var(--surface-low);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--spacing-16);
+      align-items: center;
+    }
+
+    .boutique-text {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-5);
+    }
+
+    .boutique-image {
+      aspect-ratio: 4/5;
+      background: var(--surface-high);
+      overflow: hidden;
+    }
+    .boutique-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ─── CATEGORIES ─── */
+    .categories { background: var(--surface); }
+    .categories-header {
+      text-align: center;
+      margin-bottom: var(--spacing-12);
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-5);
+    }
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+      cursor: pointer;
+    }
+    .category-card:hover .category-img { transform: scale(1.03); }
+    .category-img-wrap {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--surface-container);
+    }
+    .category-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .category-name {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    /* ─── CATALOG / PRODUCTS ─── */
+    .catalog {
+      background: var(--surface-low);
+    }
+    .catalog-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-12);
+      gap: var(--spacing-6);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-6);
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+    .product-img-wrap {
+      aspect-ratio: 4/5;
+      background: var(--surface-container);
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-img { transform: scale(1.04); }
+
+    .product-add {
+      position: absolute;
+      bottom: var(--spacing-3);
+      right: var(--spacing-3);
+      background: var(--surface-lowest);
+      border: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .product-card:hover .product-add {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .product-add .material-icons { font-size: 1.1rem; color: var(--on-surface); }
+
+    .product-badge {
+      position: absolute;
+      top: var(--spacing-3);
+      left: var(--spacing-3);
+      background: var(--primary);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+    }
+
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+    .product-price {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* ─── CONCIERGE FLOW ─── */
+    .concierge { background: var(--surface); }
+    .concierge-header {
+      text-align: center;
+      margin-bottom: var(--spacing-12);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-10);
+      text-align: center;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-4);
+    }
+    .step-number {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--primary-container);
+      line-height: 1;
+    }
+    .step-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+    }
+    .step-icon .material-icons {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .step-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    /* ─── LOCATION ─── */
+    .location {
+      background: var(--surface-high);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 500px;
+    }
+    .location-info {
+      padding: var(--spacing-20) max(3rem, 6vw);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-6);
+      justify-content: center;
+    }
+    .location-detail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+    .location-detail .label-caps { color: var(--outline); }
+    .location-detail p {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+    .location-map {
+      background: var(--surface-highest);
+      position: relative;
+      overflow: hidden;
+    }
+    .location-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(20%) contrast(0.95);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--on-surface);
+      color: var(--surface-low);
+      padding: var(--spacing-16) max(3rem, 6vw);
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--spacing-12);
+      padding-bottom: var(--spacing-10);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .nav-logo { color: var(--surface-low); font-size: 1.3rem; }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(251,249,244,0.55);
+      margin-top: var(--spacing-3);
+      max-width: 30ch;
+      line-height: 1.7;
+    }
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-fixed);
+      margin-bottom: var(--spacing-4);
+    }
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: rgba(251,249,244,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--surface-low); }
+    .footer-bottom {
+      padding-top: var(--spacing-6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(251,249,244,0.35);
+    }
+
+    /* ─── SHOPPING BAG DRAWER ─── */
+    .bag-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(27,28,25,0.4);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .bag-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 95vw);
+      height: 100vh;
+      background: var(--surface-lowest);
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bag-drawer.open { transform: translateX(0); }
+    .bag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--spacing-6) var(--spacing-6);
+      border-bottom: 1px solid var(--surface-highest);
+    }
+    .bag-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+    .bag-close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--on-surface);
+      display: flex;
+    }
+    .bag-close .material-icons { font-size: 1.4rem; }
+
+    .bag-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--spacing-5) var(--spacing-6);
+    }
+
+    .bag-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: var(--spacing-4);
+      color: var(--outline);
+    }
+    .bag-empty .material-icons { font-size: 2.5rem; }
+    .bag-empty p {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+
+    .bag-item {
+      display: flex;
+      gap: var(--spacing-4);
+      padding: var(--spacing-4) 0;
+      border-bottom: 1px solid var(--surface-high);
+    }
+    .bag-item-img {
+      width: 5rem;
+      height: 6.5rem;
+      background: var(--surface-container);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .bag-item-info { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; }
+    .bag-item-name { font-family: var(--font-serif); font-size: 0.9rem; }
+    .bag-item-price { font-size: 0.82rem; color: var(--primary); font-weight: 500; }
+    .bag-item-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--outline);
+      display: flex;
+      align-self: flex-start;
+      transition: color 0.2s;
+    }
+    .bag-item-remove:hover { color: var(--on-surface); }
+    .bag-item-remove .material-icons { font-size: 1rem; }
+
+    .bag-footer {
+      padding: var(--spacing-5) var(--spacing-6);
+      border-top: 1px solid var(--surface-highest);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+    .bag-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bag-total-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--outline); }
+    .bag-total-value { font-family: var(--font-serif); font-size: 1.2rem; color: var(--primary); }
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-2);
+      background: #25D366;
+      color: white;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1rem;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s ease;
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; }
+
+    /* ─── FLOATING CONCIERGE BTN ─── */
+    .float-concierge {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 150;
+      width: 3.5rem;
+      height: 3.5rem;
+      background: rgba(251,249,244,0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(209,197,180,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(27,28,25,0.08);
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .float-concierge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(27,28,25,0.12);
+    }
+    .float-concierge .material-icons { color: var(--primary); font-size: 1.3rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { height: 55vw; height: 55svh; }
+      .boutique { grid-template-columns: 1fr; }
+      .boutique-image { order: -1; aspect-ratio: 16/9; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+      .location { grid-template-columns: 1fr; }
+      .location-map { height: 300px; }
+      .footer-inner { grid-template-columns: 1fr; gap: var(--spacing-8); }
+      nav { gap: var(--spacing-5); padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: var(--spacing-12) 1.5rem; }
+      .hero-content { padding: var(--spacing-16) 1.5rem var(--spacing-12); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="site-nav" role="navigation" aria-label="Navegação principal">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="sobre.html">The Atelier</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag" aria-label="Abrir sacola">
+      <span class="material-icons">shopping_bag</span>
+      <span class="label-caps">Sacola</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" aria-label="Hero principal">
+    <div class="hero-content">
+      <p class="label-caps hero-label">Curadoria · Cambuí · Campinas</p>
+      <h1 class="display-lg hero-headline">A curadoria de importados que o Cambuí já ama.</h1>
+      <p class="body-md hero-sub">Exclusividade em cada detalhe. Explore nossa seleção de moda feminina e acessórios de alto padrão, selecionados pessoalmente para você.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+          <span class="material-icons" style="font-size:1rem">arrow_downward</span>
+          Explorar Catálogo
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('concierge').scrollIntoView({behavior:'smooth'})">
+          Concierge Flow
+        </button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=85&auto=format&fit=crop" alt="Moda editorial feminina de luxo" loading="eager" />
+      <div class="hero-image-overlay"></div>
+    </div>
+  </section>
+
+  <!-- ── BOUTIQUE CONCEPT ── -->
+  <section class="boutique" aria-labelledby="boutique-title">
+    <div class="boutique-text">
+      <p class="label-caps section-label">O Atelier · Desde o Cambuí</p>
+      <h2 id="boutique-title" class="headline-lg">O Refúgio da Alta Moda no Coração do Cambuí</h2>
+      <p class="body-md">Localizada na prestigiada Rua Santos Dumont, 506, a Casa 2 Importados nasceu do desejo de trazer o que há de mais refinado no cenário global diretamente para Campinas.</p>
+      <p class="body-md">Nossa curadoria é pessoal, íntima e voltada para a mulher que compreende o luxo como uma expressão de sua própria história. Cada peça foi selecionada para oferecer não apenas estilo, mas uma experiência sensorial completa.</p>
+    </div>
+    <div class="boutique-image">
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=85&auto=format&fit=crop" alt="Interior da boutique Casa 2 Importados" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ── CATEGORIES ── -->
+  <section class="categories" id="new-in" aria-labelledby="cat-title">
+    <div class="categories-header">
+      <p class="label-caps section-label">Navegue por</p>
+      <h2 id="cat-title" class="headline-md">Categorias de Desejo</h2>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img class="category-img" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80&auto=format&fit=crop" alt="New In" loading="lazy" />
+        </div>
+        <p class="label-caps" style="color:var(--outline)">Nova Chegada</p>
+        <p class="category-name">New In</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img class="category-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&auto=format&fit=crop" alt="Looks Sazonais" loading="lazy" />
+        </div>
+        <p class="label-caps" style="color:var(--outline)">Outono · Inverno</p>
+        <p class="category-name">Looks Sazonais</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img class="category-img" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80&auto=format&fit=crop" alt="Acessórios" loading="lazy" />
+        </div>
+        <p class="label-caps" style="color:var(--outline)">Bolsas · Bijoux</p>
+        <p class="category-name">Acessórios</p>
+      </div>
+      <div class="category-card">
+        <div class="category-img-wrap">
+          <img class="category-img" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=600&q=80&auto=format&fit=crop" alt="Presentes" loading="lazy" />
+        </div>
+        <p class="label-caps" style="color:var(--outline)">Curadoria Especial</p>
+        <p class="category-name">Presentes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATALOG ── -->
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-header">
+      <div>
+        <p class="label-caps section-label">Peças que Definem Momentos</p>
+        <h2 id="catalog-title" class="headline-lg">Catálogo Interativo</h2>
+      </div>
+      <p class="body-md" style="max-width:32ch;text-align:right">Adicione suas peças à sacola e finalize via WhatsApp com atendimento personalizado.</p>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- Products injected via JS -->
+    </div>
+  </section>
+
+  <!-- ── CONCIERGE FLOW ── -->
+  <section class="concierge" id="concierge" aria-labelledby="concierge-title">
+    <div class="concierge-header">
+      <p class="label-caps section-label">Como Funciona</p>
+      <h2 id="concierge-title" class="headline-lg">The Concierge Flow</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-icon"><span class="material-icons">search</span></div>
+        <p class="step-title">Escolha</p>
+        <p class="body-md" style="text-align:center">Navegue por nossa galeria e selecione as peças que refletem seu estilo único.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-icon"><span class="material-icons">shopping_bag</span></div>
+        <p class="step-title">Sacola</p>
+        <p class="body-md" style="text-align:center">Adicione sua seleção à sacola virtual, organizando seu desejo de compra.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-icon"><span class="material-icons">chat_bubble</span></div>
+        <p class="step-title">Atendimento</p>
+        <p class="body-md" style="text-align:center">Finalize via WhatsApp para uma consultoria personalizada e confirmação de envio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOCATION ── -->
+  <section class="location" id="location" aria-label="Nossa loja no Cambuí">
+    <div class="location-info">
+      <p class="label-caps section-label">Visite-nos</p>
+      <h2 class="headline-lg">Nossa Casa no Cambuí</h2>
+      <p class="body-md">Sinta a textura dos tecidos, experimente as modelagens e desfrute de um café conosco em um ambiente projetado para o seu conforto.</p>
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-5);margin-top:var(--spacing-4)">
+        <div class="location-detail">
+          <p class="label-caps">Endereço</p>
+          <p>Rua Santos Dumont, 506<br/>Cambuí, Campinas — SP</p>
+        </div>
+        <div class="location-detail">
+          <p class="label-caps">Horário</p>
+          <p>Segunda a Sábado<br/>10:00 — 19:00</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--spacing-3);margin-top:var(--spacing-4)">
+        <a href="https://wa.me/5519999390717" class="btn-primary" target="_blank" rel="noopener">
+          <span class="material-icons" style="font-size:1rem">chat_bubble</span>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="location-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.047573766591!2d-47.04778!3d-22.900200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8c8fc4ca0b44f%3A0x0!2sR.%20Santos%20Dumont%2C%20506%20-%20Cambu%C3%AD%2C%20Campinas!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+        title="Localização da Casa 2 Importados"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Casa <span>2</span> Importados</div>
+        <p>Curadoria de moda feminina e acessórios importados de alto padrão. Cambuí, Campinas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>The Atelier</h4>
+        <ul>
+          <li><a href="catalogo.html">Catálogo Completo</a></li>
+          <li><a href="sobre.html">Nossa História</a></li>
+          <li><a href="contato.html">Visitar a Loja</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/casa2importados" target="_blank">Instagram</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Casa 2 Importados · Cambuí, Campinas.</p>
+      <p>Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ── SHOPPING BAG DRAWER ── -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <div class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Sacola de compras">
+    <div class="bag-header">
+      <h2>Shopping Bag</h2>
+      <button class="bag-close" id="closeBag" aria-label="Fechar sacola">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+    <div class="bag-items" id="bagItems">
+      <div class="bag-empty" id="bagEmpty">
+        <span class="material-icons">shopping_bag</span>
+        <p>Sua sacola está vazia.</p>
+        <p class="body-md" style="text-align:center;font-size:0.8rem">Selecione peças do catálogo para começar sua curadoria.</p>
+      </div>
+    </div>
+    <div class="bag-footer" id="bagFooter" style="display:none">
+      <div class="bag-total">
+        <span class="bag-total-label">Total Estimado</span>
+        <span class="bag-total-value" id="bagTotal">R$ 0,00</span>
+      </div>
+      <button class="btn-whatsapp" id="whatsappBtn">
+        <span class="material-icons" style="font-size:1.1rem">chat_bubble</span>
+        Finalizar via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ── FLOATING CONCIERGE ── -->
+  <a href="https://wa.me/5519999390717" class="float-concierge" target="_blank" rel="noopener" aria-label="Falar com o concierge via WhatsApp">
+    <span class="material-icons">chat_bubble</span>
+  </a>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="shared.js"></script>
+  <script>
+    // ── RENDER PRODUCTS (from shared.js PRODUCTS) ──
+    const grid = document.getElementById('productsGrid');
+    if (grid && typeof PRODUCTS !== 'undefined') {
+      PRODUCTS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img-wrap">
+            <img class="product-img" src="${p.img}" alt="${p.alt}" loading="lazy" />
+            ${p.badge ? `<span class="product-badge label-caps">${p.badge}</span>` : ''}
+            <button class="product-add" onclick="addToBag('${p.id}')" aria-label="Adicionar ${p.name} à sacola">
+              <span class="material-icons">add</span>
+            </button>
+          </div>
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">R$ ${p.price.toLocaleString('pt-BR', {minimumFractionDigits:2})}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

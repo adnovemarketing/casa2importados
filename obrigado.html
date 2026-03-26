@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Obrigada | Casa 2 Importados</title>
+  <meta name="description" content="Sua seleção foi enviada para o WhatsApp da Casa 2 Importados. Em breve nossa equipe entrará em contato."/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .thanks-page {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: var(--sp-20) max(3rem, 6vw);
+      text-align: center; gap: var(--sp-8);
+    }
+    .thanks-icon {
+      width: 6rem; height: 6rem; background: var(--surface-container);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .thanks-icon .material-icons { font-size: 2.8rem; color: var(--primary); }
+    @keyframes scaleIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .thanks-text { display: flex; flex-direction: column; gap: var(--sp-4); max-width: 50ch; }
+    .thanks-text h1 { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.2; }
+    .next-steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-5);
+      max-width: 700px; width: 100%;
+    }
+    .next-step {
+      display: flex; flex-direction: column; gap: var(--sp-3);
+      padding: var(--sp-6); background: var(--surface-low); text-align: left;
+    }
+    .step-num { font-family: var(--font-serif); font-size: 2rem; font-weight: 300; color: var(--primary-container); line-height: 1; }
+    .step-text { font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.6; }
+    .thanks-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; justify-content: center; }
+    @media (max-width: 700px) { .next-steps { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV (simplified) -->
+  <nav class="site-nav" role="navigation">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="sobre.html">The Atelier</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag"><span class="material-icons">shopping_bag</span><span class="label-caps">Sacola</span><span class="bag-count" id="bagCount">0</span></button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="thanks-page">
+    <div class="thanks-icon" aria-hidden="true">
+      <span class="material-icons">favorite</span>
+    </div>
+
+    <div class="thanks-text">
+      <p class="label-caps section-label">Pedido Recebido</p>
+      <h1>Sua seleção está a caminho da nossa equipe.</h1>
+      <p class="body-md">Você foi redirecionada para o WhatsApp da Casa 2 com os detalhes da sua escolha. Uma de nossas curadoras entrará em contato em instantes para confirmar a disponibilidade e organizar a entrega com carinho.</p>
+    </div>
+
+    <div class="next-steps" aria-label="Próximos passos">
+      <div class="next-step">
+        <span class="step-num">01</span>
+        <p class="label-caps" style="color:var(--primary)">Confirmação</p>
+        <p class="step-text">Nossa curadora confirma a disponibilidade das peças e os detalhes do seu pedido via WhatsApp.</p>
+      </div>
+      <div class="next-step">
+        <span class="step-num">02</span>
+        <p class="label-caps" style="color:var(--primary)">Curadoria</p>
+        <p class="step-text">Preparamos e verificamos cada peça com atenção antes de empacotar com os materiais da Casa 2.</p>
+      </div>
+      <div class="next-step">
+        <span class="step-num">03</span>
+        <p class="label-caps" style="color:var(--primary)">Entrega</p>
+        <p class="step-text">Envio expresso para Campinas e região, ou retirada na loja com horário agendado.</p>
+      </div>
+    </div>
+
+    <div class="thanks-actions">
+      <a href="catalogo.html" class="btn-primary">
+        <span class="material-icons" style="font-size:1rem">arrow_back</span>
+        Continuar Comprando
+      </a>
+      <a href="index.html" class="btn-ghost">Voltar ao Início</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="footer-logo">Casa <span>2</span> Importados</div><p>Curadoria de moda feminina e acessórios importados de alto padrão. Cambuí, Campinas.</p></div>
+      <div class="footer-col"><h4>The Atelier</h4><ul><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Nossa História</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li><li><a href="privacidade.html">Privacidade</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Casa 2 Importados · Cambuí, Campinas.</p><p>Todos os direitos reservados.</p></div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    // Clear bag after successful checkout
+    if (document.referrer.includes('whatsapp') || sessionStorage.getItem('checkout_done')) {
+      sessionStorage.removeItem('c2_bag');
+    }
+    sessionStorage.setItem('checkout_done', '1');
+  </script>
+</body>
+</html>

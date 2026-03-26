@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo | Casa 2 Importados · Cambuí, Campinas</title>
+  <meta name="description" content="Explore o catálogo completo de moda feminina e acessórios importados da Casa 2 Importados. Curadoria exclusiva no Cambuí, Campinas."/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    body { padding-top: 0; }
+
+    .catalog-page { padding: calc(var(--sp-20) + 3rem) max(3rem, 6vw) var(--sp-20); }
+
+    .catalog-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: var(--sp-8); margin-bottom: var(--sp-10);
+      padding-bottom: var(--sp-8); border-bottom: 1px solid var(--surface-high);
+    }
+    .catalog-intro { max-width: 50ch; }
+    .catalog-count { font-size: 0.8rem; color: var(--outline); white-space: nowrap; }
+
+    /* ─── FILTERS ─── */
+    .filter-bar {
+      display: flex; align-items: center; gap: var(--sp-3);
+      margin-bottom: var(--sp-10); flex-wrap: wrap;
+    }
+    .filter-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--outline); margin-right: var(--sp-2); }
+    .filter-btn {
+      background: none; border: 1px solid var(--outline-variant);
+      font-family: var(--font-sans); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-surface-variant);
+      padding: 0.45rem 1.1rem; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary); color: var(--on-primary); border-color: var(--primary);
+    }
+
+    /* ─── GRID ─── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-6);
+    }
+    .product-card a { display: contents; }
+    .product-card { cursor: pointer; }
+    .product-card:hover .product-name { color: var(--primary); }
+    .product-name { transition: color 0.2s; }
+
+    .no-results {
+      grid-column: 1 / -1; text-align: center;
+      padding: var(--sp-20) 0; color: var(--outline);
+    }
+    .no-results .material-icons { font-size: 3rem; margin-bottom: var(--sp-4); }
+
+    @media (max-width: 1000px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px)  { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 430px)  { .products-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-4); } }
+    @media (max-width: 600px)  { .catalog-page { padding-left: 1.5rem; padding-right: 1.5rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" role="navigation">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html" class="active">Catálogo</a></li>
+      <li><a href="sobre.html">The Atelier</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag" aria-label="Abrir sacola">
+      <span class="material-icons">shopping_bag</span>
+      <span class="label-caps">Sacola</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="catalog-page">
+    <div class="catalog-top">
+      <div class="catalog-intro">
+        <p class="label-caps section-label">Catálogo Completo</p>
+        <h1 class="headline-lg">Peças que Definem Momentos</h1>
+      </div>
+      <span class="catalog-count" id="catalogCount">12 peças</span>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar" role="toolbar" aria-label="Filtrar por categoria">
+      <span class="filter-label">Filtrar</span>
+      <button class="filter-btn active" data-cat="all">Tudo</button>
+      <button class="filter-btn" data-cat="new-in">New In</button>
+      <button class="filter-btn" data-cat="sazonal">Sazonal</button>
+      <button class="filter-btn" data-cat="acessorios">Acessórios</button>
+      <button class="filter-btn" data-cat="presentes">Presentes</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <!-- BAG DRAWER -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <div class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Sacola">
+    <div class="bag-header">
+      <h2>Shopping Bag</h2>
+      <button class="bag-close" id="closeBag"><span class="material-icons">close</span></button>
+    </div>
+    <div class="bag-items" id="bagItems">
+      <div class="bag-empty" id="bagEmpty">
+        <span class="material-icons">shopping_bag</span>
+        <p>Sua sacola está vazia.</p>
+      </div>
+    </div>
+    <div class="bag-footer" id="bagFooter" style="display:none">
+      <div class="bag-total">
+        <span class="bag-total-label">Total Estimado</span>
+        <span class="bag-total-value" id="bagTotal">R$ 0,00</span>
+      </div>
+      <button class="btn-whatsapp" id="whatsappBtn">
+        <span class="material-icons" style="font-size:1.1rem">chat_bubble</span>
+        Finalizar via WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Casa <span>2</span> Importados</div>
+        <p>Curadoria de moda feminina e acessórios importados de alto padrão. Cambuí, Campinas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>The Atelier</h4>
+        <ul>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="sobre.html">Nossa História</a></li>
+          <li><a href="contato.html">Visite-nos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li>
+          <li><a href="https://instagram.com/casa2importados" target="_blank">Instagram</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Casa 2 Importados · Cambuí, Campinas.</p>
+      <p>Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5519999390717" class="float-concierge" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span class="material-icons">chat_bubble</span>
+  </a>
+
+  <script src="shared.js"></script>
+  <script>
+    let activeFilter = 'all';
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const countEl = document.getElementById('catalogCount');
+      const filtered = activeFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
+
+      countEl.textContent = `${filtered.length} peça${filtered.length !== 1 ? 's' : ''}`;
+      grid.innerHTML = '';
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="no-results"><span class="material-icons">search_off</span><p class="body-md">Nenhuma peça encontrada nesta categoria.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img-wrap" onclick="window.location='produto.html?id=${p.id}'">
+            <img class="product-img" src="${p.img}" alt="${p.alt}" loading="lazy"/>
+            ${p.badge ? `<span class="product-badge label-caps">${p.badge}</span>` : ''}
+            <button class="product-add" data-id="${p.id}" aria-label="Adicionar à sacola">
+              <span class="material-icons">add</span>
+            </button>
+          </div>
+          <a href="produto.html?id=${p.id}"><p class="product-name">${p.name}</p></a>
+          <p class="product-price">${formatPrice(p.price)}</p>`;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('.product-add').forEach(btn => {
+        btn.addEventListener('click', e => { e.stopPropagation(); addToBag(btn.dataset.id); });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', renderProducts);
+  </script>
+</body>
+</html>

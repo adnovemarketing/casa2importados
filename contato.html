@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contato | Casa 2 Importados · Cambuí, Campinas</title>
+  <meta name="description" content="Entre em contato com a Casa 2 Importados. Rua Santos Dumont, 506, Cambuí, Campinas. Atendimento via WhatsApp, e-mail e presencial."/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    /* ─── LAYOUT ─── */
+    .contact-page {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;
+    }
+    .contact-info {
+      padding: calc(var(--sp-20) + 3rem) max(3rem, 6vw) var(--sp-20);
+      background: var(--surface-low); display: flex; flex-direction: column; gap: var(--sp-8);
+    }
+    .contact-map {
+      background: var(--surface-high); position: sticky; top: 0; height: 100vh; overflow: hidden;
+    }
+    .contact-map iframe { width: 100%; height: 100%; border: none; filter: grayscale(15%) contrast(0.97); }
+
+    /* ─── INFO BLOCKS ─── */
+    .info-block { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .info-block .label-caps { color: var(--outline); }
+    .info-block h3 { font-family: var(--font-serif); font-size: 1rem; font-weight: 400; }
+    .info-block p, .info-block a { font-size: 0.9rem; color: var(--on-surface-variant); line-height: 1.6; }
+    .info-block a:hover { color: var(--primary); }
+
+    .contact-channels {
+      display: flex; flex-direction: column; gap: var(--sp-3); padding-top: var(--sp-5);
+      border-top: 1px solid var(--surface-high);
+    }
+    .channel-btn {
+      display: flex; align-items: center; gap: var(--sp-4);
+      padding: var(--sp-4) var(--sp-5); background: var(--surface-lowest);
+      border: 1px solid rgba(127,118,103,0.2); text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .channel-btn:hover { border-color: var(--primary); background: var(--surface-container); }
+    .channel-icon { width: 2.5rem; height: 2.5rem; display: flex; align-items: center; justify-content: center; background: var(--surface-container); flex-shrink: 0; }
+    .channel-icon .material-icons { font-size: 1.1rem; color: var(--primary); }
+    .channel-info { display: flex; flex-direction: column; }
+    .channel-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-surface); }
+    .channel-detail { font-size: 0.82rem; color: var(--on-surface-variant); }
+
+    /* ─── FORM ─── */
+    .contact-form-section {
+      padding: var(--sp-20) max(3rem, 6vw);
+      background: var(--surface);
+      grid-column: 1 / -1;
+    }
+    .form-inner { max-width: 680px; margin: 0 auto; }
+    .form-header { text-align: center; margin-bottom: var(--sp-10); }
+    .form-group { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+    .form-group label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--outline); }
+    .form-input {
+      background: transparent; border: none; border-bottom: 1px solid var(--outline-variant);
+      padding: var(--sp-3) 0; font-family: var(--font-sans); font-size: 0.95rem; color: var(--on-surface);
+      outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .form-input:focus { border-color: var(--primary); }
+    .form-input::placeholder { color: var(--outline); }
+    textarea.form-input { resize: vertical; min-height: 7rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+    .form-submit { margin-top: var(--sp-6); width: 100%; }
+
+    /* ─── HOURS TABLE ─── */
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--surface-high); }
+    .hours-table td { padding: var(--sp-2) 0; font-size: 0.85rem; }
+    .hours-table td:last-child { text-align: right; color: var(--primary); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .contact-page { grid-template-columns: 1fr; }
+      .contact-map { position: static; height: 350px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) { .contact-info { padding-left: 1.5rem; padding-right: 1.5rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav" role="navigation">
+    <a class="nav-logo" href="index.html">Casa <span>2</span> Importados</a>
+    <ul class="nav-links">
+      <li><a href="catalogo.html">Catálogo</a></li>
+      <li><a href="sobre.html">The Atelier</a></li>
+      <li><a href="contato.html" class="active">Contato</a></li>
+    </ul>
+    <button class="nav-bag" id="openBag"><span class="material-icons">shopping_bag</span><span class="label-caps">Sacola</span><span class="bag-count" id="bagCount">0</span></button>
+  </nav>
+
+  <main>
+    <!-- SPLIT: INFO + MAP -->
+    <div class="contact-page">
+      <div class="contact-info">
+        <div>
+          <p class="label-caps section-label">Venha nos conhecer</p>
+          <h1 class="headline-lg">Nossa Casa no Cambuí.</h1>
+        </div>
+
+        <div class="info-block">
+          <p class="label-caps">Endereço</p>
+          <h3>Rua Santos Dumont, 506<br/>Cambuí, Campinas — SP</h3>
+          <p>A menos de 5 minutos a pé do centro do Cambuí, entre as principais boutiques do bairro.</p>
+        </div>
+
+        <div class="info-block">
+          <p class="label-caps">Horário de Funcionamento</p>
+          <table class="hours-table">
+            <tr><td>Segunda — Sexta</td><td>10:00 — 19:00</td></tr>
+            <tr><td>Sábado</td><td>10:00 — 17:00</td></tr>
+            <tr><td>Domingo</td><td>Fechado</td></tr>
+          </table>
+        </div>
+
+        <div class="contact-channels">
+          <p class="label-caps" style="color:var(--outline);margin-bottom:var(--sp-1)">Canais de Atendimento</p>
+          <a href="https://wa.me/5519999390717" class="channel-btn" target="_blank" rel="noopener">
+            <div class="channel-icon"><span class="material-icons">chat_bubble</span></div>
+            <div class="channel-info">
+              <span class="channel-name">WhatsApp</span>
+              <span class="channel-detail">(19) 99999-9999 · Atendimento personalizado</span>
+            </div>
+          </a>
+          <a href="mailto:contato@casa2importados.com.br" class="channel-btn">
+            <div class="channel-icon"><span class="material-icons">mail</span></div>
+            <div class="channel-info">
+              <span class="channel-name">E-mail</span>
+              <span class="channel-detail">contato@casa2importados.com.br</span>
+            </div>
+          </a>
+          <a href="https://instagram.com/casa2importados" class="channel-btn" target="_blank" rel="noopener">
+            <div class="channel-icon"><span class="material-icons">photo_camera</span></div>
+            <div class="channel-info">
+              <span class="channel-name">Instagram</span>
+              <span class="channel-detail">@casa2importados · Lançamentos e looks</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.047573766591!2d-47.04778!3d-22.900200!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8c8fc4ca0b44f%3A0x0!2sR.%20Santos%20Dumont%2C%20506%20-%20Cambu%C3%AD%2C%20Campinas!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+          title="Localização Casa 2 Importados"
+          loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-form-section">
+      <div class="form-inner">
+        <div class="form-header">
+          <p class="label-caps section-label">Envie uma mensagem</p>
+          <h2 class="headline-lg">Fale conosco</h2>
+          <p class="body-md" style="margin-top:var(--sp-4)">Para encomendas especiais, dúvidas sobre peças ou agendamento de visita, use o formulário abaixo. Respondemos em até 24h.</p>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Seu nome</label>
+              <input id="name" name="name" type="text" class="form-input" placeholder="Ana Beatriz" required/>
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" class="form-input" placeholder="ana@email.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">WhatsApp (opcional)</label>
+            <input id="phone" name="phone" type="tel" class="form-input" placeholder="(19) 99999-9999"/>
+          </div>
+          <div class="form-group">
+            <label for="subject">Assunto</label>
+            <input id="subject" name="subject" type="text" class="form-input" placeholder="Encomenda especial, informação sobre peça..."/>
+          </div>
+          <div class="form-group">
+            <label for="message">Mensagem</label>
+            <textarea id="message" name="message" class="form-input" placeholder="Olá! Gostaria de..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">
+            <span class="material-icons" style="font-size:1rem">send</span>
+            Enviar Mensagem
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- BAG DRAWER -->
+  <div class="bag-overlay" id="bagOverlay"></div>
+  <div class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true">
+    <div class="bag-header"><h2>Shopping Bag</h2><button class="bag-close" id="closeBag"><span class="material-icons">close</span></button></div>
+    <div class="bag-items" id="bagItems"><div class="bag-empty" id="bagEmpty"><span class="material-icons">shopping_bag</span><p>Sua sacola está vazia.</p></div></div>
+    <div class="bag-footer" id="bagFooter" style="display:none">
+      <div class="bag-total"><span class="bag-total-label">Total</span><span class="bag-total-value" id="bagTotal">R$ 0,00</span></div>
+      <button class="btn-whatsapp" id="whatsappBtn"><span class="material-icons" style="font-size:1.1rem">chat_bubble</span>Finalizar via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><div class="footer-logo">Casa <span>2</span> Importados</div><p>Curadoria de moda feminina e acessórios importados de alto padrão. Cambuí, Campinas.</p></div>
+      <div class="footer-col"><h4>The Atelier</h4><ul><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Nossa História</a></li><li><a href="contato.html">Contato</a></li></ul></div>
+      <div class="footer-col"><h4>Contato</h4><ul><li><a href="https://wa.me/5519999390717" target="_blank">WhatsApp</a></li><li><a href="privacidade.html">Privacidade</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2024 Casa 2 Importados · Cambuí, Campinas.</p><p>Todos os direitos reservados.</p></div>
+  </footer>
+
+  <a href="https://wa.me/5519999390717" class="float-concierge" target="_blank"><span class="material-icons">chat_bubble</span></a>
+
+  <script src="shared.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) { alert('Por favor, preencha nome, e-mail e mensagem.'); return; }
+      const waMsg = `Olá, Casa 2! Meu nome é ${name} (${email}).\n\nAssunto: ${subject || 'Contato geral'}\n\n${message}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
